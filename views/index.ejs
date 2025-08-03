@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <%- include('./partials/nav', {links: links}) %>
+        <ul>
+            <%messages.forEach((message)=> { %>
+                <li>
+                    <strong>
+                        <%= message.user %>
+                            <i>
+                                <%=message.text %>
+                                    <%= message.added.toLocaleString() %>
+                            </i>
+                    </strong>
+                    <a href="/message/<%= message.messageId %>"><button>Details</button></a>
+                </li>
+                <% }) %>
+        </ul>
+</body>
+
+</html>
